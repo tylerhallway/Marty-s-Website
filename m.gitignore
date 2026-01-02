@@ -1,0 +1,4 @@
+.env
+mstuff.env
+__pycache__/
+reviews.json

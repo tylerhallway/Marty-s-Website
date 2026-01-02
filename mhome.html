@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Isebrand Contracting LLC</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='mstyle.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-left">
+        <img src="{{ url_for('static', filename='images/mlogo.png') }}" alt="Isebrand Contracting LLC Logo" class="nav-logo">
+        <span class="nav-title">Isebrand Contracting LLC</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('leave_review') }}">Leave a Review</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1 class="hero-title">Isebrand Contracting LLC</h1>
+        <p class="hero-subtext">
+            Locally owned landscaping serving the Story City area — from summer lawn care to winter snow removal, we’ve got you covered.
+        </p>
+
+        <a href="{{ url_for('contact') }}" class="btn-primary btn-quote">Get a Free Quote!</a>
+    </div>
+</section>
+
+<main class="container">
+
+   <!-- SECTION 1 -->
+    <section class="section featured-fullbleed">
+        <div class="featured-inner">
+            <div class="section-header section-header-big">
+                <h2>Rain or Shine, We’re There</h2>
+                <p>
+                    Tell us what you need done — we’ll work with you to make it exactly how you want it, not how we want it. Patio work, landscaping, hardscaping, seeding, sod, and tree work are just a few of the things we do. Contact us if you want something done that's not on here.
+                </p>
+            </div>
+
+            {% if features_of_week %}
+                <div class="card-grid">
+                    {% for item in features_of_week %}
+                        <div class="card featured-wide">
+                            <div class="card-title">Our Work This Summer</div>
+
+                            <!-- Scroller only -->
+                            <div class="side-slider side-slider-only">
+                                <div class="side-slider-track" data-autoscroll="true">
+                                    <img src="{{ url_for('static', filename='images/m1-1.jpg') }}" alt="slide 1">
+                                    <img src="{{ url_for('static', filename='images/m1-2.jpg') }}" alt="slide 2">
+                                    <img src="{{ url_for('static', filename='images/m1-3.jpg') }}" alt="slide 3">
+                                    <img src="{{ url_for('static', filename='images/m1-4.jpg') }}" alt="slide 4">
+                                    <img src="{{ url_for('static', filename='images/m1-5.jpg') }}" alt="slide 5">
+                                    <img src="{{ url_for('static', filename='images/m1-6.jpg') }}" alt="slide 6">
+                                    <img src="{{ url_for('static', filename='images/m1-7.jpg') }}" alt="slide 7">
+                                    <img src="{{ url_for('static', filename='images/m1-8.jpg') }}" alt="slide 8">
+                                    <img src="{{ url_for('static', filename='images/m1-9.jpg') }}" alt="slide 9">
+                                    <img src="{{ url_for('static', filename='images/m1-10.jpg') }}" alt="slide 10">
+                                </div>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">Nothing featured yet.</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section featured-fullbleed">
+        <div class="featured-inner">
+            <div class="section-header section-header-big">
+                <h2>Don’t Forget About the Winter!</h2>
+                <p>
+                    Professional snow removal done quickly and reliably — no matter how bad the weather gets, we’re ready.
+                </p>
+            </div>
+
+            {% if lures_of_week %}
+                <div class="card-grid">
+                    {% for item in lures_of_week %}
+                        <div class="card featured-wide">
+                            <div class="card-title">Our Work This Winter</div>
+
+                            <!-- Scroller only -->
+                            <div class="side-slider side-slider-only">
+                                <div class="side-slider-track" data-autoscroll="true">
+                                    <img src="{{ url_for('static', filename='images/m2-1.jpg') }}" alt="slide 1">
+                                    <img src="{{ url_for('static', filename='images/m2-2.jpg') }}" alt="slide 2">
+                                    <img src="{{ url_for('static', filename='images/m2-3.jpg') }}" alt="slide 3">
+                                    <img src="{{ url_for('static', filename='images/m2-4.jpg') }}" alt="slide 4">
+                                </div>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">Winter services coming soon.</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section featured-fullbleed">
+        <div class="featured-inner">
+            <div class="section-header section-header-big">
+                <h2>Oh, and We Can Mow Too</h2>
+                <p>
+                    Any lines, any styles, any way. You name it, and we will do it.
+                </p>
+            </div>
+
+            {% if lures_of_week %}
+                <div class="card-grid">
+                    {% for item in lures_of_week %}
+                        <div class="card featured-wide">
+                            <div class="card-title">Some beautiful lines!</div>
+
+                            <!-- Scroller only -->
+                            <div class="side-slider side-slider-only">
+                                <div class="side-slider-track" data-autoscroll="true">
+                                    <img src="{{ url_for('static', filename='images/m3-1.jpg') }}" alt="slide 1">
+                                    <img src="{{ url_for('static', filename='images/m3-2.jpg') }}" alt="slide 2">
+                                    <img src="{{ url_for('static', filename='images/m3-3.jpg') }}" alt="slide 3">
+                                    <img src="{{ url_for('static', filename='images/m3-4.jpg') }}" alt="slide 4">
+                                    <img src="{{ url_for('static', filename='images/m3-5.jpg') }}" alt="slide 5">
+                                    <img src="{{ url_for('static', filename='images/m3-6.jpg') }}" alt="slide 6">
+                                </div>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">Winter services coming soon.</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- SECTION 4 (REVIEWS) -->
+    <section class="section featured-fullbleed">
+        <div class="featured-inner">
+            <div class="section-header section-header-big">
+                <h2>I Promise, We Do a Great Job Every Time</h2>
+                <p>Checkout some of these reviews! They speak for themselves!</p>
+            </div>
+
+            {% if reviews and reviews|length > 0 %}
+                <div class="card-grid">
+                    <div class="card featured-wide">
+                        <div class="side-slider side-slider-only">
+                            <div class="side-slider-track" data-autoscroll="true">
+                                {% for r in reviews %}
+                                    <div class="review-card">
+                                        <div class="review-top">
+                                            <div>
+                                                <div class="review-name">{{ r.name }}</div>
+                                                {% if r.customer_type %}
+                                                    <div class="review-type">{{ r.customer_type }}</div>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="review-stars" aria-label="{{ r.rating }} out of 5 stars">
+                                                {% for _ in range(r.rating) %}★{% endfor %}
+                                                {% for _ in range(5 - r.rating) %}☆{% endfor %}
+                                            </div>
+                                        </div>
+                                        <div class="review-message">{{ r.message }}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 16px; text-align:center;">
+                            <a href="{{ url_for('leave_review') }}" class="btn-primary btn-quote">Leave a Review</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    No reviews yet — be the first!
+                    <div style="margin-top: 12px;">
+                        <a href="{{ url_for('leave_review') }}" class="btn-primary btn-quote">Leave a Review</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div>© Isebrand Contracting LLC</div>
+    </footer>
+
+</main>
+
+<script>
+(function () {
+    const tracks = document.querySelectorAll('.side-slider-track[data-autoscroll="true"]');
+
+    tracks.forEach((track) => {
+        let speed = 0.6;
+        let tickMs = 16;
+        let pauseMs = 900;
+
+        function scrollStep() {
+            track.scrollLeft += speed;
+
+            const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+            if (atEnd) {
+                setTimeout(() => { track.scrollLeft = 0; }, pauseMs);
+            }
+        }
+
+        setInterval(scrollStep, tickMs);
+    });
+})();
+</script>
+
+</body>
+</html>

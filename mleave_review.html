@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Isebrand Contracting LLC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mstyle.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <img src="{{ url_for('static', filename='images/mlogo.png') }}" alt="Isebrand Contracting LLC Logo" class="nav-logo">
+        <span class="nav-title">Isebrand Contracting LLC</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('leave_review') }}" class="active">Leave a Review</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="section">
+        <div class="section-header section-header-big">
+            <h2>Leave a Review</h2>
+            <p>Your feedback helps our small business a ton. Thank you!</p>
+        </div>
+    </section>
+
+    <!-- Flash messages -->
+    <section class="section">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                    {% for category, msg in messages %}
+                        <div class="flash {{ 'flash-success' if category == 'success' else 'flash-error' }}">
+                            {{ msg }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </section>
+
+    <section class="section contact-stack">
+        <form method="post" action="{{ url_for('leave_review') }}" class="directory-card contact-card">
+
+            <div class="directory-card-header">
+                <h3>Write Your Review</h3>
+                <span class="location">Name is optional — it will show as “Anonymous” if left blank.</span>
+            </div>
+
+            <!-- Honeypot -->
+            <div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">
+                <label>Website</label>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+
+            <div class="contact-form-grid">
+                <input type="text" name="name" placeholder="Your Name (optional)">
+                <input type="email" name="email" placeholder="Your Email (optional)">
+
+                <select name="customer_type">
+                    <option value="" selected>Customer Type (optional)</option>
+                    <option value="Residential Customer">Residential Customer</option>
+                    <option value="Commercial Customer">Commercial Customer</option>
+                    <option value="Property Manager">Property Manager</option>
+                    <option value="HOA / Community Association">HOA / Community Association</option>
+                    <option value="Real Estate / Realtor">Real Estate / Realtor</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <div class="rating-row">
+                    <div class="rating-label">Your Review:</div>
+
+                    <div class="star-rating" aria-label="Star rating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5" title="5 stars">★</label>
+
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4" title="4 stars">★</label>
+
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3" title="3 stars">★</label>
+
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2" title="2 stars">★</label>
+
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1" title="1 star">★</label>
+                    </div>
+                </div>
+
+                <textarea name="message" placeholder="Write your review..." rows="6" required></textarea>
+            </div>
+
+            <div class="directory-card-footer" style="margin-top: 16px;">
+                <button type="submit" class="btn-primary btn-quote">Submit Review</button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div>© Isebrand Contracting LLC</div>
+</footer>
+
+</body>
+</html>

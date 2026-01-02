@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Isebrand Contracting LLC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mstyle.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-left">
+        <img src="{{ url_for('static', filename='images/mlogo.png') }}" alt="Isebrand Contracting LLC Logo" class="nav-logo">
+        <span class="nav-title">Isebrand Contracting LLC</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}" class="active">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('leave_review') }}">Leave a Review</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- PAGE HEADER -->
+    <section class="section">
+        <div class="section-header section-header-big">
+        <h2>About Us</h2>
+        <p>Clean work, every time. Here’s why we do it.</p>
+    </div>
+    </section>
+
+    <!-- INTRO SECTION (about5 - you) -->
+    <section class="section">
+        <div class="directory-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+            <div class="directory-card">
+                <div class="directory-card-header">
+                    <h3>Hey — I’m Marty!</h3>
+                    <span class="location">Founder of Isebrand Contracting LLC</span>
+                </div>
+
+                <div class="directory-card-body">
+                    <p>
+                        Going through highschool, I’ve always worked with my hands. I’m a hardworking high school senior with a passion for landscaping and entrepreneurship.
+                    </p>
+                    <p>
+                        I started my own landscaping business and take pride in delivering quality work and exceeding expectations. Every project is an opportunity to learn, grow, and make my clients happy. I’m excited to keep building my business and strive for even greater success.
+                    </p>
+                </div>
+            </div>
+
+            <div class="directory-card" style="padding: 16px;">
+                <div class="main-media" style="height: 420px; border-radius: 18px;">
+                    <img src="{{ url_for('static', filename='images/mabout1.jpg') }}" alt="Tyler - BMU Founder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE AS A BAIT MAKER (about3 + about2) -->
+    <section class="section">
+        <div class="section-header">
+            <h3 class="section-subtitle">What We Can Do</h3>
+            <p class="muted">
+                How we stand out
+            </p>
+        </div>
+
+        <div class="directory-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="directory-card">
+                <div class="main-media" style="height: 300px; border-radius: 18px;">
+                    <img src="{{ url_for('static', filename='images/mabout2.jpg') }}" alt="Bait making - behind the scenes">
+                </div>
+
+                <div class="directory-card-body">
+                    <p>
+                        We believe that no job is too small and no detail should ever be overlooked. Every project—whether it’s a simple lawn trim or a full landscape design—deserves our complete attention and care. We know that the little things make the biggest difference, so we never cut corners and always strive for perfection. From the first impression to the final touch, our goal is to deliver results that exceed expectations and make your outdoor space truly stand out.
+                    </p>
+                </div>
+            </div>
+
+            <div class="directory-card">
+                <div class="main-media" style="height: 300px; border-radius: 18px;">
+                    <img src="{{ url_for('static', filename='images/mabout3.jpg') }}" alt="Custom baits / workbench">
+                </div>
+
+                <div class="directory-card-body">
+                    <p>
+                        That’s why we do it. We love to see the finish product. No matter where you look, you will always be pleased. We don't miss.
+                    </p>
+                </div>
+
+                <div class="directory-card-footer">
+                    <a href="{{ url_for('contact') }}" class="view-link">Want a free quote? Contact us →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE FOR FISHING (about1) -->
+    <section class="section">
+        <div class="section-header">
+            <h3 class="section-subtitle">Our Mission</h3>
+            <p class="muted">
+                Why I love what I do and you will too!
+            </p>
+        </div>
+
+        <div class="directory-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+            <div class="directory-card" style="padding: 16px;">
+                <div class="main-media" style="height: 360px; border-radius: 18px;">
+                    <img src="{{ url_for('static', filename='images/mabout4.png') }}" alt="Tyler with a big fish">
+                </div>
+            </div>
+
+            <div class="directory-card">
+                <div class="directory-card-body">
+                    <p>
+                        Our mission is to transform outdoor spaces into beautiful, functional environments while delivering exceptional service and attention to detail. As said before, we never compromise on quality—because the little things make a big difference.
+                    <p>
+                        Through hard work, integrity, and a commitment to excellence, we aim to create landscapes that our clients love and trust.”
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div>© Isebrand Contracting LLC</div>
+</footer>
+
+</body>
+</html>
